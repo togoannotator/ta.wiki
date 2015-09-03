@@ -1,3 +1,40 @@
+* 評価データの分類
+```
+|-------|---------|---------|
+|199935 |@@@      |利用|
+|54030  |exact    |EMBL-CDSとUniProtが一致|
+|21122  |invalid  |UniProtアノテーション方針がNITE辞書と異なる|
+|71141  |multiple |EMBL-CDS 1アノテーションに対してUniProtアノテーションが複数ある|
+|17428  |unusable |EMBL-CDSのアノテーションが入力がIDのみなどで利用しない|
+```
+* 分類例
+```
+unusable:
+        "AAA17222.1"    unusable                "Cyclopropane mycolic acid synthase 2"  "B2168_F3_130"  
+        "AAA22219.1"    unusable                "Energy-coupling factor transporter ATP-binding protein EcfA1"  "unknown"
+invalid:
+        "AAA17058.1"    invalid         "Uncharacterized protein ML1221"        "Lepb1170_C1_162"       
+        "AAA17073.1"    invalid         "Uncharacterized protein ML1222"        "Lepb1170_C3_229"
+
+multiple:
+        "AAA22995.1"    multiple                "60 kDa chaperonin"     "heat shock protein"    
+        "AAA22997.1"    multiple                "60 kDa chaperonin"     "GroEL" 
+        "AAA21334.1"    multiple                "60 kDa chaperonin"     "heat shock protein 60" 
+        "AAA22998.1"    multiple                "60 kDa chaperonin"     "heat shock protein"    
+        "AAA22503.1"    multiple                "60 kDa chaperonin"     "heat shock protein"    
+        "AAA22531.1"    multiple                "60 kDa chaperonin"     "heat shock protein"    
+        "AAA23319.1"    multiple                "60 kDa chaperonin"     "GroEL" 
+        "AAA24961.1"    multiple                "60 kDa chaperonin"     "heat shock protein"    
+        "AAA23126.1"    multiple                "60 kDa chaperonin"     "putative GroEL protein"        
+        "AAA22898.1"    multiple                "60 kDa chaperonin"     "immunoreactive protein"        
+        "AAA25299.1"    multiple                "60 kDa chaperonin"     "HtpB"  
+        "AAA22752.1"    multiple                "60 kDa chaperonin"     "GroEL" 
+        "AAA19871.1"    multiple                "60 kDa chaperonin"     "heat shock protein"    
+        "AAA25298.1"    multiple                "60 kDa chaperonin"     "58-kDa common antigen"
+
+```
+
+
 * TogoAnnotatorの結果、NITE辞書および評価データとの関係性を整理した
 
 | TogoAnnotator結果              	| クエリEMBL-CDSと辞書との関係             	| TogoAnnotator結果とUniProtとの比較                                                                                                                        	|
