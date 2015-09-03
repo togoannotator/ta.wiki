@@ -47,6 +47,12 @@ multiple:
 | TogoAnnotator/no_hit           	| EMBL-CDSがNITE/dict_before、dictに不一致 	| NITE辞書がEMBL-CDS未対応                                                                                                                                  	|
 | TogoAnnotator/del              	| EMBL-CDSがマニュアルキュレーションを必要 	| UniProtで複数候補がある場合もしくはアノテーション方針の違い                                                                                               	|
 
-## 今後の方針 ##
-* NITE辞書before, NITE辞書after, 評価データbefore, 評価データafter でベン図を作成し、包含関係を確認する
-* ...
+## 今後の作業方針 ##
+* TogoAnnotator/ex,cs,bcsについて
+* * NITE辞書before, NITE辞書after, 評価データbefore, 評価データafter でベン図を作成し、包含関係を確認
+* * ...
+* * 辞書のカバー率？
+* TogoAnnotator/no_hit について
+* * NITE辞書の未対応なアノテーションについて質的な確認する
+* TogoAnnotator/del について
+* * 要マニュアルチェックなアノテーションについて質的な確認する 
