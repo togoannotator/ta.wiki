@@ -50,9 +50,14 @@ multiple:
 ## 今後の作業方針 ##
 * TogoAnnotator/ex,cs,bcsについて
 * * NITE辞書before, NITE辞書after, 評価データbefore, 評価データafter でベン図を作成し、包含関係を確認
-* * ...
-* * 辞書のカバー率？
+* * ベン図の各パートについて質的な確認する
+* * * NITE辞書がEMBL-CDS/UniProtのキュレーションと一致具合を確認する
+* * * TogoAnnotator/cs,bcsの結果とUniProtを比較することでTogoAnnotatorの評価する
 * TogoAnnotator/no_hit について
 * * NITE辞書の未対応なアノテーションについて質的な確認する
 * TogoAnnotator/del について
 * * 要マニュアルチェックなアノテーションについて質的な確認する 
+
+== 辞書のカバー率について ==
+* * NITE辞書before + NITE辞書before / NCBI nr で辞書のカバー率の算出が可能
+* * UniProt辞書の利用やTogoAnnotator/cs,bcsは辞書内のデータを返しているが、編集することでカバー率を上げる方向もありうる
