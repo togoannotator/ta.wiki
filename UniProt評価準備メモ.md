@@ -58,6 +58,6 @@ multiple:
 * TogoAnnotator/del について
 * * 要マニュアルチェックなアノテーションについて質的な確認する 
 
-== 辞書のカバー率について ==
-* * NITE辞書before + NITE辞書before / NCBI nr で辞書のカバー率の算出が可能
-* * UniProt辞書の利用やTogoAnnotator/cs,bcsは辞書内のデータを返しているが、編集することでカバー率を上げる方向もありうる
+## 辞書のカバー率について ##
+* NITE辞書before + NITE辞書before / NCBI nr で辞書のカバー率の算出が可能
+* UniProt辞書の利用やTogoAnnotator/cs,bcsは辞書内のデータを返しているが、編集することでカバー率を上げる方向もありうる
