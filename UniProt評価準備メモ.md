@@ -53,6 +53,7 @@ multiple:
 * * ベン図の各パートについて質的な確認する
 * * * NITE辞書がEMBL-CDS/UniProtのキュレーションと一致具合を確認する
 * * * TogoAnnotator/cs,bcsの結果とUniProtを比較することでTogoAnnotatorの評価する
+* * * 辞書および評価データにおけるネスト構造を確認する 例）before:A protein → after:B protein、before:B protein → after:C protein
 * TogoAnnotator/no_hit について
 * * NITE辞書の未対応なアノテーションについて質的な確認する
 * TogoAnnotator/del について
