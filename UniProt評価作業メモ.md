@@ -2,7 +2,8 @@
 
 TogoAnnotatorの評価を行うために、TremblとSwissProtを用いて、TremblをTogoAnnotatorの入力とし、その出力をSwissProtと突合する。
 
-[データ取得用URL](http://www.uniprot.org/uniprot/?query=taxonomy:%22Bacteria%20%5B2%5D%22&fil=reviewed%3Ayes)
+* データ取得用URL: [http://www.uniprot.org/uniprot/?query=taxonomy:%22Bacteria%20%5B2%5D%22&fil=reviewed%3Ayes](http://tinyurl.com/uniprotBacteriaReviewed)
+* 取得したファイル: [uniprot-taxonomy-Bacteria_Reviewed_remote.nt.gz, Google Drive上](https://drive.google.com/open?id=0BzSRwHTQsTZ0b1V0djl1UzRKWFk)
 
 ```
 #!sh
