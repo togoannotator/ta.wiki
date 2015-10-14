@@ -73,10 +73,29 @@ http://www.ebi.ac.uk/ena/data/view/ACO60008.1
 
 http://www.ebi.ac.uk/about/news/service-news/ena-release-123
 
+
+* uniprot2ena.txt取得用のクエリ
+```
+#!sparql
+
+select distinct (substr(str(?embl),34) as ?emblid) ?full {
+?uniprotid a <http://purl.uniprot.org/core/Protein> ;
+  rdfs:seeAlso ?embl ;
+#  <http://purl.uniprot.org/core/annotation> [
+#    a <http://purl.uniprot.org/core/Annotation> ;
+#    <http://www.w3.org/2000/01/rdf-schema#comment> ?comment ] ;
+  <http://purl.uniprot.org/core/recommendedName> [
+    a <http://purl.uniprot.org/core/Structured_Name> ;
+    <http://purl.uniprot.org/core/fullName> ?full ]
+  .
+?embl a <http://purl.uniprot.org/core/Nucleotide_Resource> .
+FILTER (!strstarts(str(?embl), "file:"))
+}
+```
+↑は↓のcurl内に含まれている部分。
 ```
 #!sh
 [yayamamo@ep1 ena]$ curl 'http://localhost:18890/sparql?default-graph-uri=http%3A%2F%2Ftogoannotator.jp%2Fbacteria&query=select+distinct+%28substr%28str%28%3Fembl%29%2C34%29+as+%3Femblid%29+%3Ffull+%7B%0D%0A%3Funiprotid+a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FProtein%3E+%3B%0D%0A++rdfs%3AseeAlso+%3Fembl+%3B%0D%0A%23++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2Fannotation%3E+%5B%0D%0A%23++++a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FAnnotation%3E+%3B%0D%0A%23++++%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23comment%3E+%3Fcomment+%5D+%3B%0D%0A++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FrecommendedName%3E+%5B%0D%0A++++a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FStructured_Name%3E+%3B%0D%0A++++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FfullName%3E+%3Ffull+%5D%0D%0A++.%0D%0A%3Fembl+a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FNucleotide_Resource%3E+.%0D%0AFILTER+%28%21strstarts%28str%28%3Fembl%29%2C+%22file%3A%22%29%29%0D%0A%7D&should-sponge=&format=text%2Ftab-separated-values&timeout=0&debug=on' > uniprot2ena.txt
-
 
 
 zcat /data/yayamamo/ena/rel_std_pro_03_r123.dat.gz | perl -ne '/^FT   (\w+)/ && print;m,^FT\s{19}/(?:product|protein_id)=, && print' | less
