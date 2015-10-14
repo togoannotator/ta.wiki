@@ -104,6 +104,26 @@ zcat /data/yayamamo/ena/rel_std_pro_03_r123.dat.gz | perl -ne 'if($cdsflg && /^X
 
 [yayamamo@ep1 ena]$ ./match.pl | gzip -9c > matched.txt.gz 
 ```
+keyword情報との関係を取得する。
+
+```
+#!sparql
+
+select distinct (substr(str(?embl),34) as ?emblid) ?keyword {
+?uniprotid a <http://purl.uniprot.org/core/Protein> ;
+  <http://purl.uniprot.org/core/classifiedWith> ?keyword ;
+  rdfs:seeAlso ?embl ;
+  <http://purl.uniprot.org/core/recommendedName> [
+    a <http://purl.uniprot.org/core/Structured_Name> ;
+    <http://purl.uniprot.org/core/fullName> ?full ]
+  .
+?embl a <http://purl.uniprot.org/core/Nucleotide_Resource> .
+FILTER (!strstarts(str(?embl), "file:"))
+}
+```
+
+
+
 
 ```
 #!text
