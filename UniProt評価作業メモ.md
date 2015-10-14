@@ -121,7 +121,7 @@ select distinct (substr(str(?embl),34) as ?emblid) ?keyword {
 FILTER (!strstarts(str(?embl), "file:"))
 }
 ```
-下記の要領で実行。
+下記の要領で実行してuniprot2enaWkeywords.txtを取得。
 
 ```
 #!sh
