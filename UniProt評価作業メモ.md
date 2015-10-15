@@ -24,6 +24,10 @@ Done. -- 13 msec.
 SQL> DB.DBA.TTLP_MT(file_to_string_output('/home/yayamamo/src/uniprot-taxonomy-Bacteria_Reviewed_remote.nt'),'','http://togoannotator.jp/bacteria');
 
 Done. -- 841588 msec.
+SQL> DB.DBA.RDF_LOAD_RDFXML_MT (file_to_string ('/home/yayamamo/src/keywords.rdf'), '', 'http://togoannotator.jp/bacteria');
+
+Done. -- 9775 msec.
+
 SQL> checkpoint;
 
 Done. -- 34058 msec.
@@ -92,15 +96,16 @@ keyword情報との関係を取得する。
 ```
 #!sparql
 
-select distinct (substr(str(?embl),34) as ?emblid) ?keyword {
+select distinct (str(substr(str(?embl),34)) as ?emblid) ?keyword_uri (str(?klabel) as ?keyword) {
 ?uniprotid a <http://purl.uniprot.org/core/Protein> ;
-  <http://purl.uniprot.org/core/classifiedWith> ?keyword ;
+  <http://purl.uniprot.org/core/classifiedWith> ?keyword_uri ;
   rdfs:seeAlso ?embl ;
   <http://purl.uniprot.org/core/recommendedName> [
     a <http://purl.uniprot.org/core/Structured_Name> ;
     <http://purl.uniprot.org/core/fullName> ?full ]
   .
 ?embl a <http://purl.uniprot.org/core/Nucleotide_Resource> .
+?keyword_uri <http://www.w3.org/2004/02/skos/core#prefLabel> ?klabel .
 FILTER (!strstarts(str(?embl), "file:"))
 }
 ```
