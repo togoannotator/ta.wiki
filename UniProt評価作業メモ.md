@@ -33,7 +33,7 @@ SQL> exit
 ### 2015/5/15 ###
 データ取得用SPARQLクエリ
 ```
-#!text
+#!sparql
 {
 ?uniprotid a <http://purl.uniprot.org/core/Protein> ;
   rdfs:seeAlso ?embl ;
@@ -49,25 +49,6 @@ FILTER (!strstarts(str(?embl), "file:"))
 ```
 -----
 
-Default Data Set Name (Graph IRI): http://togoannotator.jp/bacteria
-
-```
-#!text
-select distinct (substr(str(?embl),34) as ?l) ?full {
-?uniprotid a <http://purl.uniprot.org/core/Protein> ;
-  rdfs:seeAlso ?embl ;
-#  <http://purl.uniprot.org/core/annotation> [
-#    a <http://purl.uniprot.org/core/Annotation> ;
-#    <http://www.w3.org/2000/01/rdf-schema#comment> ?comment ] ;
-  <http://purl.uniprot.org/core/recommendedName> [
-    a <http://purl.uniprot.org/core/Structured_Name> ;
-    <http://purl.uniprot.org/core/fullName> ?full ]
-  .
-?embl a <http://purl.uniprot.org/core/Nucleotide_Resource> .
-FILTER (!strstarts(str(?embl), "file:"))
-}
-```
------
 
 http://www.ebi.ac.uk/ena/data/view/ACO60008.1
 
@@ -75,6 +56,8 @@ http://www.ebi.ac.uk/about/news/service-news/ena-release-123
 
 
 * uniprot2ena.txt取得用のクエリ
+
+Default Data Set Name (Graph IRI): http://togoannotator.jp/bacteria
 ```
 #!sparql
 
