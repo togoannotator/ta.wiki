@@ -114,11 +114,13 @@ FILTER (!strstarts(str(?embl), "file:"))
 ```
 #!sh
 
-[yayamamo@ep1 ena]$ curl -g 'http://localhost:18890/sparql?default-graph-uri=http%3A%2F%2Ftogoannotator.jp%2Fbacteria&query=select+distinct+%28substr%28str%28%3Fembl%29%2C34%29+as+%3Femblid%29+%3Fkeyword+%7B%0D%0A%3Funiprotid+a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FProtein%3E+%3B%0D%0A++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FclassifiedWith%3E+%3Fkeyword+%3B%0D%0A++rdfs%3AseeAlso+%3Fembl+%3B%0D%0A++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FrecommendedName%3E+%5B%0D%0A++++a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FStructured_Name%3E+%3B%0D%0A++++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FfullName%3E+%3Ffull+%5D%0D%0A++.%0D%0A%3Fembl+a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FNucleotide_Resource%3E+.%0D%0AFILTER+%28%21strstarts%28str%28%3Fembl%29%2C+%22file%3A%22%29%29%0D%0A%7D&should-sponge=&format=text%2Ftab-separated-values&timeout=0&debug=on' > uniprot2enaWkeywords.txt 
+[yayamamo@ep1 ena]$ curl -g 'http://localhost:18890/sparql?default-graph-uri=http%3A%2F%2Ftogoannotator.jp%2Fbacteria&query=select+distinct+%28str%28substr%28str%28%3Fembl%29%2C34%29%29+as+%3Femblid%29+%3Fkeyword_uri+%28str%28%3Fklabel%29+as+%3Fkeyword%29+%7B%0D%0A%3Funiprotid+a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FProtein%3E+%3B%0D%0A++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FclassifiedWith%3E+%3Fkeyword_uri+%3B%0D%0A++rdfs%3AseeAlso+%3Fembl+%3B%0D%0A++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FrecommendedName%3E+%5B%0D%0A++++a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FStructured_Name%3E+%3B%0D%0A++++%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FfullName%3E+%3Ffull+%5D%0D%0A++.%0D%0A%3Fembl+a+%3Chttp%3A%2F%2Fpurl.uniprot.org%2Fcore%2FNucleotide_Resource%3E+.%0D%0AOPTIONAL%7B%0D%0A%3Fkeyword_uri+%3Chttp%3A%2F%2Fwww.w3.org%2F2004%2F02%2Fskos%2Fcore%23prefLabel%3E+%3Fklabel+.%0D%0A%7D%0D%0AFILTER+%28%21strstarts%28str%28%3Fembl%29%2C+%22file%3A%22%29%29%0D%0A%7D&should-sponge=&format=text%2Ftab-separated-values&timeout=0&debug=on' > uniprot2enaWkeywordsOptional.txt
 ```
-
-
-
+* TogoAnnotatorによる出力とUniProtとの比較を含めたファイルの取得。
+```
+#!sh
+[togoannot@sv01 togoannotator]$ ./count4venn.pl | grep ^TogoAnnot | gzip -9c > uniprot_evaluation/eval_result_w_UniProtKeywords_20151015.txt.gz 
+```
 
 ```
 #!text
