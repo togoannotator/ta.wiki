@@ -1,12 +1,25 @@
 
-
+http://dev.togogenome.org/sparql-test にて下記のSPARQLコマンドを用いた取得を行う。
 ```
 #!SPARQL
 
+DEFINE sql:select-option "order"
 
+SELECT
+*
+WHERE
+{
+GRAPH <http://togogenome.org/graph/refseq>
+{
+?refseq_protein <http://semanticscience.org/resource/SIO_000068> <http://identifiers.org/ncbiprotein>.
+?feature rdfs:seeAlso ?refseq_protein.
+?feature <http://ddbj.nig.ac.jp/ontologies/nucleotide/product> ?product.
+}}
+OFFSET 0
+LIMIT 1000000
 ```
 
-
+対象SPARQLエンドポイントでは最大100万件の結果が返される一方、上記クエリで得られる結果は2千万件を超えているので、下記の要領で繰り返しOFFSETを変更して取得する。xargsなどとの組み合わせでより簡単なコマンド発行が実現できそう。
 
 ```
 #!sh
