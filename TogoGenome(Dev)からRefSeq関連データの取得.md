@@ -20,6 +20,16 @@ LIMIT 1000000
 
 対象SPARQLエンドポイントでは最大100万件の結果が返される一方、上記クエリで得られる結果は2千万件を超えている（20,110,849件）ので、下記の要領で繰り返しOFFSETを変更して取得する。xargsなどとの組み合わせでより簡単なコマンド発行が実現できそう。
 なお、OFFSETを利用する際にはORDER BYが指定されていないと順番の保証が無いため、重複が含まれる可能性があるが、実際はその現象は起きにくく、また、ORDER BYを用いるとTime Outしてしまったので、今回は利用せずに結果を取得している。
+結果以下の通り、重複のないことを確認。
+
+```
+#!sh
+
+[yayamamo@ep1 refseq]$ zcat RefSeq_*.txt.gz | grep -v '^"refseq_protein"' | wc -l
+20110848
+[yayamamo@ep1 refseq]$ zcat RefSeq_*.txt.gz | grep -v '^"refseq_protein"' | sort | uniq | wc -l
+20110848
+```
 
 ```
 #!sh
