@@ -1,7 +1,7 @@
-
 http://dev.togogenome.org/sparql-test にて以下のクエリを実行する
 ```
 #!SPARQL
+DEFINE sql:select-option "order"
 
 PREFIX : <http://purl.uniprot.org/core/>
 
@@ -17,8 +17,7 @@ SELECT ?refseq ?uniprot ?l {
   }
 }
 ```
-
-
+これの総件数は13,163,274。
 ```
 #!sh
 
