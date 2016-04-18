@@ -11,9 +11,8 @@ WHERE {
     ?refseq :database <http://purl.uniprot.org/database/RefSeq> .
     ?uniprot rdfs:seeAlso ?refseq ;
       :reviewed false ;
-      :attribution ?attr .
-  [] :attribution ?attr ;
-      rdf:predicate :fullName ;
+      :attribution / ^:attribution ?x .
+    ?x rdf:predicate :fullName ;
       rdf:object ?l .
 }
 OFFSET 0 LIMIT 100
