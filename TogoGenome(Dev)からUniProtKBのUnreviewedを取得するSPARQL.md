@@ -5,8 +5,9 @@ DEFINE sql:select-option "order"
 
 PREFIX : <http://purl.uniprot.org/core/>
 
-SELECT ?refseq ?uniprot ?l {
-  GRAPH <http://togogenome.org/graph/uniprot> {
+SELECT ?refseq ?uniprot ?l
+FROM <http://togogenome.org/graph/uniprot>
+WHERE {
     ?refseq :database <http://purl.uniprot.org/database/RefSeq> .
     ?uniprot rdfs:seeAlso ?refseq ;
       :reviewed false ;
@@ -14,8 +15,8 @@ SELECT ?refseq ?uniprot ?l {
   [] :attribution ?attr ;
       rdf:predicate :fullName ;
       rdf:object ?l .
-  }
 }
+OFFSET 0 LIMIT 100
 ```
 これの総件数は13,163,274。100万件制限があるため、下記の要領で結果を取得する。
 ```
