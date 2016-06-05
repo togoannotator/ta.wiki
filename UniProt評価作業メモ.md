@@ -89,6 +89,8 @@ zcat /data/yayamamo/ena/rel_std_pro_03_r123.dat.gz | perl -ne '/^FT   (\w+)/ && 
 
 zcat /data/yayamamo/ena/rel_std_pro_03_r123.dat.gz | perl -ne 'if($cdsflg && /^XX/){if($cdsflg){print join("\t", values %pair),"\n" if scalar values %pair==2;%pair=()};$cdsflg = 0}elsif(/^FT\s{3}(\w+)/){if($cdsflg){print join("\t", values %pair),"\n" if scalar values %pair==2;%pair=()};$cdsflg = ($1 eq "CDS")}elsif($cdsflg && m,^FT\s{19}/(product|protein_id)=(.+)$,){$pair{$1}=$2;$cont = ($2 !~ m,"$,)}elsif($cdsflg && $cont && m,^FT\s{19}([^/].+)$,){$pair{"product"} .= " ".$1;$cont = ($1 !~ m,"$,)}' | less
 
+[yayamamo@ep1 ena]$ zcat rel_std_pro_*_r123.dat.gz | ./get_pairs.pl | gzip -9c > pairs.txt.gz
+
 [yayamamo@ep1 ena]$ ./match.pl | gzip -9c > matched.txt.gz 
 ```
 
