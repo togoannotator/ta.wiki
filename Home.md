@@ -16,7 +16,7 @@
 * [評価作業メモ](UniProt評価作業メモ)
 * [評価準備メモ](UniProt評価準備メモ)
 
-### BioCuration改めISWC改め、どこかでの発表に向けて ###
+### BioCuration改めISWC改め、NAR Web Server Issueでの発表に向けて ###
 * [辞書作成メモ](辞書作成メモ)
 
 ### プログラムについて ###
