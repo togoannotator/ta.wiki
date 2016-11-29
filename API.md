@@ -106,6 +106,7 @@ plackup -a annotation.psgi
 ```
 
 #### list=【@file】 ####
+* サンプルデータ: misc/annotation_list.txt
 ```
 %curl -s -F 'list=@annotation_list.txt'  http://togo.genes.nig.ac.jp:5000 |jq
 [
@@ -140,6 +141,8 @@ plackup -a annotation.psgi
 ```
 
 #### ddbj=【@file】 ####
+サンプルデータ: misc/NIES39_v17.ddbj
+
 ```
 %curl -s -F 'ddbj=@/Users/tf/Dropbox/apl/DDBJ/NIES39_v17.ddbj'  http://togo.genes.nig.ac.jp:5000 |jq
 [
@@ -176,6 +179,5 @@ plackup -a annotation.psgi
 
 
  
-
 
 
