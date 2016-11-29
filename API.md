@@ -59,3 +59,123 @@ while (<>){
 }
 #print Dumper $hash;
 ```
+
+# 2016/11/29
+
+## Plackを用いてAPIサーバ試作
+* annotation.psgiを実装
+
+### 起動方法
+```
+plackup -a annotation.psgi
+```
+
+### パラメーター
+#### query (複数指定OK）
+```
+[火 11 29 16:58] tf@/tmp
+%curl -s -d 'query=XXX protein' -d 'query=YYY protein' http://togo.genes.nig.ac.jp:5000 |jq
+[
+  {
+    "info": "SxtX protein [-1:sxtx] @@ GvpX protein [10001:gvpx] @@ PipX protein [10001:pipx] @@ Mvn protein [10001:mvn] @@ Doc protein [10001:doc]",
+    "query": "XXX protein",
+    "match": "cs",
+    "result_array": [
+      "SxtX protein",
+      "GvpX protein",
+      "PipX protein",
+      "Mvn protein",
+      "Doc protein"
+    ],
+    "result": "SxtX protein"
+  },
+  {
+    "info": "Gp3 protein [-1:gp3] @@ ChpY protein [10001:chpy] @@ Mvn protein [10001:mvn] @@ Doc protein [10001:doc] @@ Bdr protein [10001:bdr]",
+    "query": "YYY protein",
+    "match": "cs",
+    "result_array": [
+      "Gp3 protein",
+      "ChpY protein",
+      "Mvn protein",
+      "Doc protein",
+      "Bdr protein"
+    ],
+    "result": "Gp3 protein"
+  }
+]
+```
+
+#### list=【@file】
+```
+%curl -s -F 'list=@annotation_list.txt'  http://togo.genes.nig.ac.jp:5000 |jq
+[
+  {
+    "info": "in_dictionary : abc transporter",
+    "query": "ABC transporter",
+    "match": "ex",
+    "result_array": [
+      "ABC transporter"
+    ],
+    "result": "ABC transporter"
+  },
+  {
+    "info": "in_dictionary : histidine kinase [Enzyme name]",
+    "query": "histidine kinase",
+    "match": "ex",
+    "result_array": [
+      "Histidine kinase"
+    ],
+    "result": "Histidine kinase"
+  },
+  {
+    "info": "in_dictionary : hypothetical protein",
+    "query": "hypothetical protein",
+    "match": "ex",
+    "result_array": [
+      "hypothetical protein"
+    ],
+    "result": "hypothetical protein"
+  }
+]
+```
+
+#### ddbj=【@file】
+```
+%curl -s -F 'ddbj=@/Users/tf/Dropbox/apl/DDBJ/NIES39_v17.ddbj'  http://togo.genes.nig.ac.jp:5000 |jq
+[
+  {
+    "info": "in_dictionary : hypothetical protein",
+    "query": "hypothetical protein",
+    "match": "ex",
+    "result_array": [
+      "hypothetical protein"
+    ],
+    "result": "hypothetical protein"
+  },
+  {
+    "info": "in_dictionary : hypothetical protein",
+    "query": "hypothetical protein",
+    "match": "ex",
+    "result_array": [
+      "hypothetical protein"
+    ],
+    "result": "hypothetical protein"
+  },
+  {
+    "info": "in_dictionary (prefix=putative ): hydrolase",
+    "query": "putative hydrolase",
+    "match": "ex",
+    "result_array": [
+      "putative hydrolase"
+    ],
+    "result": "putative hydrolase"
+  },
+(略)
+```
+
+
+
+ 
+
+
+
