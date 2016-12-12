@@ -176,8 +176,67 @@ plackup -a annotation.psgi
 (略)
 ```
 
+# 2016/12/12 #
+* [Mojolicious](http://www.mojolicious.org/)で実装
+* [TogoAnnotator](http://togoannotator.dbcls.jp/)でサービス提供
+## API ##
+* 出力はJSON
+* 入力1 （一つの入力）: 
 
+```
+#!sh
+$ curl -s 'http://togoannotator.dbcls.jp/annotate/gene/XXX%20protein' | jq
+{
+  "info": "Gp3 protein [-1:gp3] @@ GvpX protein [10001:gvpx] @@ SxtX protein [10001:sxtx] @@ PipX protein [10001:pipx] @@ Mvn protein [10001:mvn]",
+  "match": "cs",
+  "query": "XXX protein",
+  "result": "Gp3 protein",
+  "result_array": [
+    "Gp3 protein",
+    "GvpX protein",
+    "SxtX protein",
+    "PipX protein",
+    "Mvn protein"
+  ]
+}
+```
+* 入力2 （リストファイルをアップロード）: 
+```
+#!sh
+$ curl -s -F 'upload=@/opt/services2/togoannot/togoannotator/misc/annotation_list.txt' 'http://togoannotator.dbcls.jp/annotate/genes' | jq
+[
+  {
+    "info": "in_dictionary : abc transporter",
+    "match": "ex",
+    "query": "ABC transporter",
+    "result": "ABC transporter",
+    "result_array": [
+      "ABC transporter"
+    ]
+  },
+  {
+    "info": "in_dictionary : histidine kinase [Enzyme name]",
+    "match": "ex",
+    "query": "histidine kinase",
+    "result": "Histidine kinase",
+    "result_array": [
+      "Histidine kinase"
+    ]
+  },
+  {
+    "info": "in_dictionary : hypothetical protein",
+    "match": "ex",
+    "query": "hypothetical protein",
+    "result": "hypothetical protein",
+    "result_array": [
+      "hypothetical protein"
+    ]
+  }
+]
+```
+* 入力3 （DDBJファイルをアップロード）:
+```
+#!sh
+$ curl -s -F 'upload=@/opt/services2/togoannot/togoannotator/misc/NIES39_v17.ddbj' 'http://togoannotator.dbcls.jp/annotate/ddbj' | jq
 
- 
-
-
+```
