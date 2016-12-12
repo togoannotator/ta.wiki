@@ -179,6 +179,11 @@ plackup -a annotation.psgi
 # 2016/12/12 #
 * [Mojolicious](http://www.mojolicious.org/)で実装
 * [TogoAnnotator](http://togoannotator.dbcls.jp/)でサービス提供
+
+### Mojoliciousで利用している機能の関連リンク ###
+* [CORS Plugin](https://github.com/sharabash/mojolicious-plugin-cors)
+* [Mojolicious::Guides::Routing](https://github.com/yuki-kimoto/mojolicious-guides-japanese/wiki/Mojolicious::Guides::Routing)
+
 ## API ##
 * 出力はJSON
 * 入力1 （一つの入力）: 
