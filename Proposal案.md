@@ -2,9 +2,9 @@
 This website is free and open to all users and there is no login requirement.
 
 TogoAnnotator: a system to make annotation more efficient
-Yasunori Yamamoto (yy@dbcls.rois.ac.jp)*1, Takatomo Fujisawa (tf@nig.ac.jp)*2
+Yasunori Yamamoto (yy@dbcls.rois.ac.jp)*1, Takatomo Fujisawa (tf@nig.ac.jp)*2, Yasukazu Nakamura (yn@nig.ac.jp)*2
 *1 Database Center for Life Science, Joint Support-Center for Data Science Research, Research Organization of Information and Systems
-*2 DNA Data Bank of Japan, National Institute of Genetics, Research Organization of Information and Systems
+*2 Center for Information Biology, National Institute of Genetics, Research Organization of Information and Systems, Yata, Mishima 411-8540, Japan
 The authors wish it to be known that the first two authors should be regarded as joint first authors.
 Website name: TogoAnnotator
 Website address: http://togoannotator.dbcls.jp/
