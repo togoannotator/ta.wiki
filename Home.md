@@ -18,6 +18,7 @@
 
 ### BioCuration改めISWC改め、NAR Web Server Issueでの発表に向けて ###
 * [辞書作成メモ](辞書作成メモ)
+* [Proposal案](Proposal案)
 
 ### プログラムについて ###
 * [出力の分類](match_protein_names.plの出力)
