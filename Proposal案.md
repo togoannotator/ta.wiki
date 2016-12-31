@@ -12,14 +12,14 @@ Keywords: Genome annotation, Text Processing, Semantic Web
 
 TogoAnnotator aims at assisting human annotators to refine gene product names submitted from third parties and
 store them to databases such as DNA Data Bank of Japan (DDBJ).
-TogoAnnotator accepts a list of gene product names and outputs preferable names for each with some annotations
+TogoAnnotator accepts a single or multiple gene product names and outputs recommended names for each with some annotations
 which would be helpful for human annotators.
-TogoAnnotator uses a given dictionary to look up preferable product names. This dictionary has a list of pairs of a
-production name to be refined and its preferable (i.e., refined) name, and it is developed by us with annotators
+TogoAnnotator uses a given dictionary to look up recommended product names. This dictionary has a list of pairs of a
+product name to be refined and its recommended (i.e., refined) name, and it is developed by us with some working annotators
 to fit their purposes. We call the former “before name” and the latter “after name”, respectively. TogoAnnotator 
-first looks up a before name to exactly match an inputted product name. If there’s one, it returns its 
-corresponding preferable name. If no names are found, TogoAnnotator uses an approximate match method which
-basically uses character based cosine distance of bi-grams. In addition, TogoAnnotator has dictionaries of enzymes, 
+first looks up an after name to see whether the input product name is already a recommended name or not. If this look-up fails, then, it looks for a before name to exactly match an inputted product name. If there’s one, it returns its 
+corresponding recommended name. If no names are found, TogoAnnotator uses an approximate match method which
+uses character based cosine distance of bi-grams. In addition, TogoAnnotator has dictionaries of enzymes, 
 gene symbols, locus names, and protein family names. They are extracted from public databases such as UniProt, and 
 those matched to input names are attributed to the output names so that annotators can easily determine the 
 preference of the TogoAnnotator’s output.
