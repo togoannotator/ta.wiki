@@ -245,3 +245,15 @@ $ curl -s -F 'upload=@/opt/services2/togoannot/togoannotator/misc/annotation_lis
 $ curl -s -F 'upload=@/opt/services2/togoannot/togoannotator/misc/NIES39_v17.ddbj' 'http://togoannotator.dbcls.jp/annotate/ddbj' | jq
 
 ```
+
+# 2016/12/22 #
+OpenAPIとその実証を利用して、APIドキュメントおよび動作環境をMojolicious::Liteで実装したウェブサイトに組込む
+## 手順 ##
+* [Swagger Editor](http://editor.swagger.io/#/)で編集し、OpenAPI spec. で定義jsonを出力 > swagger.json
+* Swagger UI](http://swagger.io/swagger-ui/) の https://github.com/swagger-api/swagger-ui/blob/master/dist/index.html
+をテンプレートに移植
+ * オープンソースのテーマもあり http://meostrander.com/swagger-ui-themes/
+
+### Mojoliciousで利用している機能の関連リンク ###
+* [CORS Plugin](https://github.com/sharabash/mojolicious-plugin-cors)
+* [Mojolicious::Guides::Routing](https://github.com/yuki-kimoto/mojolicious-guides-japanese/wiki/Mojolicious::Guides::Routing)
