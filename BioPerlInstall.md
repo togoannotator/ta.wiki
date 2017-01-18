@@ -1,5 +1,5 @@
 ```
-#sh
+#!sh
 
 [togoannot@vs13 togoannotator]$ cpanm Bio::SeqIO
 --> Working on Bio::SeqIO
