@@ -59,5 +59,8 @@ Fetching http://www.cpan.org/authors/id/C/CM/CMUNGALL/Data-Stag-0.14.tar.gz ... 
 Configuring Data-Stag-0.14 ... OK
 Building and testing Data-Stag-0.14 ... OK
 Successfully installed Data-Stag-0.14
-Building and testing BioPerl-1.007001 ... OK                                                                                                                                                                      Successfully installed BioPerl-1.007001                                                                                                                                                                           11 distributions installed                                                                                                                                                                                        [togoannot@vs13 togoannotator]$
+Building and testing BioPerl-1.007001 ... OK
+Successfully installed BioPerl-1.007001
+11 distributions installed
+[togoannot@vs13 togoannotator]$
 ```
