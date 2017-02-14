@@ -260,6 +260,9 @@ OpenAPIとその実証を利用して、APIドキュメントおよび動作環�
 
 
 # 2017.02.14 #
+* swagger.json内の共通定義を再利用する形式で記述
+  * （参考）http://apihandyman.io/writing-openapi-swagger-specification-tutorial-part-3-simplifying-specification-file/
+
 * parameterを追加
   * dictionary=[uniprot, cyanobase]
   * curated_dictionary
