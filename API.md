@@ -257,3 +257,9 @@ OpenAPIとその実証を利用して、APIドキュメントおよび動作環�
 ### Mojoliciousで利用している機能の関連リンク ###
 * [CORS Plugin](https://github.com/sharabash/mojolicious-plugin-cors)
 * [Mojolicious::Guides::Routing](https://github.com/yuki-kimoto/mojolicious-guides-japanese/wiki/Mojolicious::Guides::Routing)
+
+
+# 2017.02.14 #
+* parameterを追加
+  * dictionary=[uniprot, cyanobase]
+  * curated_dictionary
