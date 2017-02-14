@@ -252,7 +252,7 @@ OpenAPIとその実証を利用して、APIドキュメントおよび動作環�
 * [Swagger Editor](http://editor.swagger.io/#/)で編集し、OpenAPI spec. で定義jsonを出力 > swagger.json
 * Swagger UI](http://swagger.io/swagger-ui/) の https://github.com/swagger-api/swagger-ui/blob/master/dist/index.html
 をテンプレートに移植
- * オープンソースのテーマもあり http://meostrander.com/swagger-ui-themes/
+  * オープンソースのテーマもあり http://meostrander.com/swagger-ui-themes/
 
 ### Mojoliciousで利用している機能の関連リンク ###
 * [CORS Plugin](https://github.com/sharabash/mojolicious-plugin-cors)
@@ -260,9 +260,5 @@ OpenAPIとその実証を利用して、APIドキュメントおよび動作環�
 
 
 # 2017.02.14 #
-* swagger.json内の共通定義を再利用する形式で記述
-  * （参考）http://apihandyman.io/writing-openapi-swagger-specification-tutorial-part-3-simplifying-specification-file/
-
-* parameterを追加
-  * dictionary=[uniprot, cyanobase]
-  * curated_dictionary
+* swagger.json内の共通定義を再利用する形式で記述、 http://apihandyman.io/writing-openapi-swagger-specification-tutorial-part-3-simplifying-specification-file/
+* parameterを追加、dictionary=[uniprot, cyanobase]、curated_dictionary
