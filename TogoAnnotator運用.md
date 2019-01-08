@@ -1,0 +1,48 @@
+## URL ##
+* https://togoannotator.dbcls.jp/v2/
+* http://http://vs13:5100
+
+## サーバ起動 ##
+```
+[togoannot@vs13 togoannotator]$ hypnotoad WebService/annotation2.pl 
+### Text::Annotation
+dictdir: dictionary/Dummy
+md5name: bcf036b6f33e182d4705f4f5b1af13ac
+Unprepare: Dictionary is reused. [TODO: checking whether or not the dictionary is present.]
+Prepare: Curated Dictionary.
+Prepare: Enzyme Dictionary.
+Prepare: Locus Prefix Dictionary.
+Prepare: Locus Tag Dictionary.
+Prepare: Gene Symbol Dictionary.
+Prepare: Pfam Dictionary.
+Prepare: White List.
+Prepare: Black List.
+Prepare: Done.
+Reading histogram.
+Done.
+Server ready.
+Server available at http://127.0.0.1:5100
+[togoannot@vs13 togoannotator]$ 
+```
+## サーバ停止 ##
+```
+[togoannot@vs13 togoannotator]$ hypnotoad -s WebService/annotation2.pl 
+### Text::Annotation
+dictdir: dictionary/Dummy
+md5name: bcf036b6f33e182d4705f4f5b1af13ac
+Unprepare: Dictionary is reused. [TODO: checking whether or not the dictionary is present.]
+Prepare: Curated Dictionary.
+Prepare: Enzyme Dictionary.
+Prepare: Locus Prefix Dictionary.
+Prepare: Locus Tag Dictionary.
+Prepare: Gene Symbol Dictionary.
+Prepare: Pfam Dictionary.
+Prepare: White List.
+Prepare: Black List.
+Prepare: Done.
+Reading histogram.
+Done.
+Server ready.
+Stopping Hypnotoad server 22658 gracefully.
+[togoannot@vs13 togoannotator]
+```
