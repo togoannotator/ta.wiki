@@ -2,6 +2,24 @@
 * https://togoannotator.dbcls.jp/v2/
 * http://http://vs13:5100
 
+
+## 環境構築 ##
+### 1. Elasitcsearchインストール ###
+elasticsearch公式dockerコンテナをdocker-composeで起動する。
+
+```
+cd app
+
+# 初回の環境構築時は、docker-compose.ymlでvolumeマウント指定されているesdataディレクトリのグループ権限をrootに変更する。
+mkdir esdata
+chmod g+rwx esdata
+sudo chgrp 0 esdata
+# コンテナ起動
+docker-compose up -d
+```
+
+### 2. 辞書データのロード ###
+
 ## サーバ起動 ##
 ```
 [togoannot@vs13 togoannotator]$ hypnotoad WebService/annotation2.pl 
