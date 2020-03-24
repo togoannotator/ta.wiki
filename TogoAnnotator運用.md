@@ -174,3 +174,47 @@ Server ready.
 Stopping Hypnotoad server 22658 gracefully.
 [togoannot@vs13 togoannotator]
 ```
+
+#### systemdを利用したサーバの起動および停止 ####
+
+`/etc/systemd/system/togoannotator.service` の設置。ファイル内容は以下の通り。
+```
+[Unit]
+Description=togoannotator
+
+[Service]
+Type=forking
+
+ExecStart=/opt/services/ta/togoannotator.sh start
+ExecReload=/opt/services/ta/togoannotator.sh restart
+ExecStop=/opt/services/ta/togoannotator.sh stop
+
+User=togoannotator
+
+[Install]
+WantedBy=multi-user.target
+```
+
+systemdに認識させるなどの初期設定方法は[こちら](https://qiita.com/tkato/items/6a227e7c2c2bde19521c)を参照。
+
+```
+$ systemctl list-unit-files | grep togo
+togoannotator.service                         enabled
+```
+
+```
+$ systemctl status togoannotator.service
+● togoannotator.service - togoannotator
+   Loaded: loaded (/etc/systemd/system/togoannotator.service; enabled; vendor preset: disabled)
+   Active: active (running) since 火 2020-03-17 13:16:56 JST; 1 weeks 0 days ago
+  Process: 11906 ExecStart=/opt/services/ta/togoannotator.sh start (code=exited, status=0/SUCCESS)
+ Main PID: 11930 (/opt/services/t)
+    Tasks: 5
+   Memory: 1.3G
+   CGroup: /system.slice/togoannotator.service
+           ├─11930 /opt/services/ta/WebService/annotation2.pl
+           ├─11931 /opt/services/ta/WebService/annotation2.pl
+           ├─11932 /opt/services/ta/WebService/annotation2.pl
+           ├─11933 /opt/services/ta/WebService/annotation2.pl
+           └─11934 /opt/services/ta/WebService/annotation2.pl
+```
