@@ -44,7 +44,7 @@ docker-compose up -d
 | cyanobacteria | tm_53a186f8c95c329d6bddd8bc3d3b4189 | data/dict_cyanobacteria_20151120_with_cyanobase.txt.gz |
 | ddbj | tm_744d16bcaaa1e30e2a3985e10265eff5 | data/Dummy.txt.gz |
 
-TODO: vs40:/opt/services/ta/data/の実在ファイルを確認する
+**TODO: vs40:/opt/services/ta/data/の実在ファイルを確認する**
 ```
 [tf@vs40 app]$ ls -l /opt/services/ta/data/
 合計 1948
@@ -59,7 +59,40 @@ lrwxrwxrwx 1 togoannotator togoannotator      24  8月 17  2017 dict_dfast_lab.t
 lrwxrwxrwx 1 togoannotator togoannotator      77  8月 17  2017 dict_uniprot_dictionary_20161215.txt.gz -> /opt/services2/togoannot/togoannotator/ena_uniprot_dictionary_20161215.txt.gz
 ```
 
-### データロード ###
+#### インデックステンプレートのロード ####
+vs40:19200から取得
+```
+indexテンプレートを全部だとkibanaなどのすべてのindexテンプレートが落ちてくる
+curl -XGET localhost:19200/_template > template.json
+
+tm_dictのテンプレートのみを取得しロードしてみると405エラー
+curl -XGET localhost:19200/_template/tm_dict > es/share/template_tm_dict.json
+
+
+[tf@vs40 app]$ curl -H "Content-Type: application/json" -XPOST http://localhost:9200/_template/ -d @es/share/template_tm_dict.json |jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  2749  100   102  100  2647   6438   163k --:--:-- --:--:-- --:--:--  172k
+{
+  "error": "Incorrect HTTP method for uri [/_template/] and method [POST], allowed: [GET]",
+  "status": 405
+}
+[tf@vs40 app]$ cp es/share/template_tm_dict.json es/share/template.json 
+
+そこで、 {"tm_dict:" }をJSONで編集して、POST
+
+[tf@vs40 app]$ vi es/share/template.json 
+[tf@vs40 app]$ curl -H "Content-Type: application/json" -XPOST http://localhost:9200/_template/tm_dict -d @es/share/template.json |jq
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  2656  100    21  100  2635     76   9597 --:--:-- --:--:-- --:--:--  9616
+{
+  "acknowledged": true
+}
+```
+
+
+#### データロード #####
 python実装のデータロードスクリプトを実行する
 
 * ガイドライン未対応データロードスクリプト
@@ -69,16 +102,35 @@ python36 /opt/togo_index/load_dict4es.py --file /opt/services2/togoannot/togoann
 * ガイドライン対応データロードスクリプト
 ```
 python3.6 pipeline_available_load_dict4es.py --file <TSVファイル名> --index <登録インデックス名>
+
 ```
 
 * 実行コマンド
 ```
-TODO：動作確認後に記載する
+# cyanobacteria
+[tf@vs40 app]$ python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/dict_cyanobacteria_20151120_with_cyanobase.txt --index tm_53a186f8c95c329d6bddd8bc3d3b4189 
 ```
+**TODO：ロードの失敗を解消する**
+ELASTICSEARCHのログ
+```
+ta_elasticsearch | [2020-03-24T18:41:21,028][DEBUG][o.e.a.b.T.BulkRequestModifier] [8c02e1bbab89] failed to execute pipeline [_none] for document [tm_53a186f8c95c329d6bddd8bc3d3b4189/_doc/0414e909e418e19e683b511dc0d4f411term_after]
+ta_elasticsearch | java.lang.IllegalArgumentException: pipeline with id [judge-guideline-compliance] does not exist
+ta_elasticsearch | 	at org.elasticsearch.ingest.IngestService.executePipelines(IngestService.java:407) [elasticsearch-7.6.0.jar:7.6.0]
+ta_elasticsearch | 	at org.elasticsearch.ingest.IngestService.access$000(IngestService.java:75) [elasticsearch-7.6.0.jar:7.6.0]
+ta_elasticsearch | 	at org.elasticsearch.ingest.IngestService$3.doRun(IngestService.java:384) [elasticsearch-7.6.0.jar:7.6.0]
+ta_elasticsearch | 	at org.elasticsearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:692) [elasticsearch-7.6.0.jar:7.6.0]
+ta_elasticsearch | 	at org.elasticsearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:37) [elasticsearch-7.6.0.jar:7.6.0]
+ta_elasticsearch | 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128) [?:?]
+ta_elasticsearch | 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628) [?:?]
+ta_elasticsearch | 	at java.lang.Thread.run(Thread.java:830) [?:?]
+```
+
+**TODO：全インデックスのロードを検証後に記載する**
+
 ### 4. アプリケーションサーバ起動＆停止 ###
 #### サーバ起動 ####
 ```
-TODO：動作確認後に記載する
+**TODO：動作確認後に更新する**
 [togoannot@vs13 togoannotator]$ hypnotoad WebService/annotation2.pl 
 ### Text::Annotation
 dictdir: dictionary/Dummy
