@@ -28,6 +28,81 @@ docker-compose up -d
 
 ### 3. TogoAnnotator辞書のデータロード ###
 
+### ファイル ###
+vs13でファイルパスを定義していた WebService/annotation2.json
+```
+{
+  "dict_cyanobacteria_20151120_with_cyanobase": {
+    "namespace": "cyanobacteria",
+    "cos_threshold": 0.6,
+    "cs_max": 5,
+    "curatedDict": "/opt/services/ta/data/dict_cyanobacteria_curated.txt",
+    "e_threashold": 30,
+   "n_gram": 3,
+    "niteAll": "/opt/services/ta/data/dict_cyanobacteria_20151120_with_cyanobase.txt.gz",
+    "port": 5002
+  },
+  "dict_dfast_eco": {
+    "namespace": "ecoli",
+    "cos_threshold": 0.6,
+    "cs_max": 5,
+    "curatedDict": "",
+    "e_threashold": 30,
+    "n_gram": 3,
+    "niteAll": "/opt/services/ta/data/dict_dfast_eco.txt.gz",
+    "port": 5003
+  },
+  "dict_dfast_lab": {
+    "namespace": "lab",
+    "cos_threshold": 0.6,
+    "cs_max": 5,
+    "curatedDict": "",
+    "e_threashold": 30,
+    "n_gram": 3,
+    "niteAll": "/opt/services/ta/data/dict_dfast_lab.txt.gz",
+    "port": 5004
+  },
+  "UniProtLeeModified": {
+    "namespace": "bacteria",
+    "cos_threshold": 0.6,
+    "cs_max": 5,
+    "curatedDict": "",
+    "e_threashold": 30,
+    "n_gram": 3,
+    "niteAll": "/opt/services/ta/data/UniProtLeeCurated.txt.gz",
+    "port": 5001
+  },
+  "DDBJCurated": {
+    "namespace": "ddbj",
+    "cos_threshold": 0.6,
+    "cs_max": 5,
+    "curatedDict": "/opt/services/ta/data/DDBJCurated.txt",
+    "e_threashold": 30,
+    "n_gram": 3,
+    "niteAll": "/opt/services/ta/data/Dummy.txt.gz",
+    "useCurrentDict": 0,
+    "port": 5005
+  }
+}
+```
+
+data配下に配置を想定
+
+TODO: vs40:/opt/services/ta/data/の実在ファイルを確認する
+```
+[tf@vs40 app]$ ls -l /opt/services/ta/data/
+合計 1948
+lrwxrwxrwx 1 togoannotator togoannotator      28  7月 13  2018 DDBJCurated.txt -> UniProtLeeCurated_unique.txt
+-rw-rw-r-- 1 togoannotator togoannotator      60  7月 13  2018 Dummy.txt.gz
+-rw-rw-r-- 1 togoannotator togoannotator 1017739 10月 13  2017 UniProtLeeCurated.txt.gz
+-rw-rw-r-- 1 togoannotator togoannotator  968962  7月 13  2018 UniProtLeeCurated_unique.txt
+lrwxrwxrwx 1 togoannotator togoannotator      52  8月 17  2017 dict_cyanobacteria_20151120_with_cyanobase.txt.gz -> ../dict_cyanobacteria_20151120_with_cyanobase.txt.gz
+lrwxrwxrwx 1 togoannotator togoannotator      33  8月 17  2017 dict_cyanobacteria_curated.txt -> ../dict_cyanobacteria_curated.txt
+lrwxrwxrwx 1 togoannotator togoannotator      24  8月 17  2017 dict_dfast_eco.txt.gz -> ../dict_dfast_eco.txt.gz
+lrwxrwxrwx 1 togoannotator togoannotator      24  8月 17  2017 dict_dfast_lab.txt.gz -> ../dict_dfast_lab.txt.gz
+lrwxrwxrwx 1 togoannotator togoannotator      77  8月 17  2017 dict_uniprot_dictionary_20161215.txt.gz -> /opt/services2/togoannot/togoannotator/ena_uniprot_dictionary_20161215.txt.gz
+```
+
 ### インデックス名 ###
 | name | indices | path |
 |---------------|-------------------------------------|-------|
