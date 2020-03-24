@@ -32,8 +32,8 @@ python実装のデータロードスクリプトを実行する
 ```
 TODO：動作確認後に記載する
 ```
-### 4. アプリケーションサーバ起動 ##
-
+### 4. アプリケーションサーバ起動＆停止 ###
+#### サーバ起動 ####
 ```
 TODO：動作確認後に記載する
 [togoannot@vs13 togoannotator]$ hypnotoad WebService/annotation2.pl 
@@ -57,7 +57,7 @@ Server available at http://127.0.0.1:5100
 [togoannot@vs13 togoannotator]$ 
 ```
 
-## サーバ停止 ##
+#### サーバ停止 ####
 ```
 [togoannot@vs13 togoannotator]$ hypnotoad -s WebService/annotation2.pl 
 ### Text::Annotation
