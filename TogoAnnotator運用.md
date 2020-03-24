@@ -27,8 +27,6 @@ docker-compose up -d
 ```
 
 ### 3. TogoAnnotator辞書のデータロード ###
-
-### ファイル ###
 * 辞書ファイルパスを定義ファイル　https://github.com/togoannotator/ta/blob/master/conf/dictionary.json
 
 アプリケーションからはシンボリックリンクされた以下のJSONファイルを参照
@@ -36,63 +34,15 @@ docker-compose up -d
 * WebService/annotation.pl → WebService/annotation.json
 * WebService/annotation2.pl → WebService/annotation2.json
 
-```
-{
-  "dict_cyanobacteria_20151120_with_cyanobase": {
-    "namespace": "cyanobacteria",
-    "cos_threshold": 0.6,
-    "cs_max": 5,
-    "curatedDict": "/opt/services/ta/data/dict_cyanobacteria_curated.txt",
-    "e_threashold": 30,
-   "n_gram": 3,
-    "niteAll": "/opt/services/ta/data/dict_cyanobacteria_20151120_with_cyanobase.txt.gz",
-    "port": 5002
-  },
-  "dict_dfast_eco": {
-    "namespace": "ecoli",
-    "cos_threshold": 0.6,
-    "cs_max": 5,
-    "curatedDict": "",
-    "e_threashold": 30,
-    "n_gram": 3,
-    "niteAll": "/opt/services/ta/data/dict_dfast_eco.txt.gz",
-    "port": 5003
-  },
-  "dict_dfast_lab": {
-    "namespace": "lab",
-    "cos_threshold": 0.6,
-    "cs_max": 5,
-    "curatedDict": "",
-    "e_threashold": 30,
-    "n_gram": 3,
-    "niteAll": "/opt/services/ta/data/dict_dfast_lab.txt.gz",
-    "port": 5004
-  },
-  "UniProtLeeModified": {
-    "namespace": "bacteria",
-    "cos_threshold": 0.6,
-    "cs_max": 5,
-    "curatedDict": "",
-    "e_threashold": 30,
-    "n_gram": 3,
-    "niteAll": "/opt/services/ta/data/UniProtLeeCurated.txt.gz",
-    "port": 5001
-  },
-  "DDBJCurated": {
-    "namespace": "ddbj",
-    "cos_threshold": 0.6,
-    "cs_max": 5,
-    "curatedDict": "/opt/services/ta/data/DDBJCurated.txt",
-    "e_threashold": 30,
-    "n_gram": 3,
-    "niteAll": "/opt/services/ta/data/Dummy.txt.gz",
-    "useCurrentDict": 0,
-    "port": 5005
-  }
-}
-```
 
-data配下に配置を想定
+### インデックス名 ###
+| name | indices | path (niteAll) |
+|---------------|-------------------------------------|-------|
+| bacteria | tm_68c008bfb37f663c81d581287b267a20 | data/UniProtLeeCurated.txt.gz |
+| ecoli | tm_f0a37107d9735025c81673c0ad3f1109 | data/dict_dfast_eco.txt.gz |
+| lab | tm_e854a94641613372a4170daba28407ae | data/dict_dfast_lab.txt.gz |
+| cyanobacteria | tm_53a186f8c95c329d6bddd8bc3d3b4189 | data/dict_cyanobacteria_20151120_with_cyanobase.txt.gz |
+| ddbj | tm_744d16bcaaa1e30e2a3985e10265eff5 | data/Dummy.txt.gz |
 
 TODO: vs40:/opt/services/ta/data/の実在ファイルを確認する
 ```
@@ -109,21 +59,20 @@ lrwxrwxrwx 1 togoannotator togoannotator      24  8月 17  2017 dict_dfast_lab.t
 lrwxrwxrwx 1 togoannotator togoannotator      77  8月 17  2017 dict_uniprot_dictionary_20161215.txt.gz -> /opt/services2/togoannot/togoannotator/ena_uniprot_dictionary_20161215.txt.gz
 ```
 
-### インデックス名 ###
-| name | indices | path (niteAll) |
-|---------------|-------------------------------------|-------|
-| bacteria | tm_68c008bfb37f663c81d581287b267a20 | data/UniProtLeeCurated.txt.gz |
-| ecoli | tm_f0a37107d9735025c81673c0ad3f1109 | data/dict_dfast_eco.txt.gz |
-| lab | tm_e854a94641613372a4170daba28407ae | data/dict_dfast_lab.txt.gz |
-| cyanobacteria | tm_53a186f8c95c329d6bddd8bc3d3b4189 | data/dict_cyanobacteria_20151120_with_cyanobase.txt.gz |
-| ddbj | tm_744d16bcaaa1e30e2a3985e10265eff5 | data/Dummy.txt.gz |
-
 ### データロード ###
 python実装のデータロードスクリプトを実行する
 
+* ガイドライン未対応データロードスクリプト
 ```
-# python36 /opt/togo_index/load_dict4es.py --file /opt/services2/togoannot/togoannotator/data/ConvTable_20190821.txt --index tm_744d16bcaaa1e30e2a3985e10265eff5
+python36 /opt/togo_index/load_dict4es.py --file /opt/services2/togoannot/togoannotator/data/ConvTable_20190821.txt --index tm_744d16bcaaa1e30e2a3985e10265eff5
+```
+* ガイドライン対応データロードスクリプト
+```
+python3.6 pipeline_available_load_dict4es.py --file <TSVファイル名> --index <登録インデックス名>
+```
 
+* 実行コマンド
+```
 TODO：動作確認後に記載する
 ```
 ### 4. アプリケーションサーバ起動＆停止 ###
