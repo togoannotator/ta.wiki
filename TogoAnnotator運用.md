@@ -19,7 +19,11 @@ docker-compose up -d
 ```
 
 ### 2. 辞書データのロード ###
+python実装のデータロードスクリプトを実行する
 
+```
+TODO：動作確認後に記載する
+```
 ## サーバ起動 ##
 ```
 [togoannot@vs13 togoannotator]$ hypnotoad WebService/annotation2.pl 
