@@ -2,6 +2,7 @@
 * https://togoannotator.dbcls.jp/v2/
 * http://http://vs13:5100
 
+## システム構成 ##
 
 ## 環境構築 ##
 ### 1. レポジトリをダウンロード ###
@@ -25,14 +26,16 @@ sudo chgrp 0 esdata
 docker-compose up -d
 ```
 
-### 2. 辞書データのロード ###
+### 3. TogoAnnotator辞書のデータロード ###
 python実装のデータロードスクリプトを実行する
 
 ```
 TODO：動作確認後に記載する
 ```
-## サーバ起動 ##
+### 4. アプリケーションサーバ起動 ##
+
 ```
+TODO：動作確認後に記載する
 [togoannot@vs13 togoannotator]$ hypnotoad WebService/annotation2.pl 
 ### Text::Annotation
 dictdir: dictionary/Dummy
@@ -53,6 +56,7 @@ Server ready.
 Server available at http://127.0.0.1:5100
 [togoannot@vs13 togoannotator]$ 
 ```
+
 ## サーバ停止 ##
 ```
 [togoannot@vs13 togoannotator]$ hypnotoad -s WebService/annotation2.pl 
