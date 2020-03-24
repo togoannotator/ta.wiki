@@ -29,7 +29,13 @@ docker-compose up -d
 ### 3. TogoAnnotator辞書のデータロード ###
 
 ### ファイル ###
-vs13でファイルパスを定義していた WebService/annotation2.json
+* 辞書ファイルパスを定義ファイル　https://github.com/togoannotator/ta/blob/master/conf/dictionary.json
+
+アプリケーションからはシンボリックリンクされた以下のJSONファイルを参照
+
+* WebService/annotation.pl → WebService/annotation.json
+* WebService/annotation2.pl → WebService/annotation2.json
+
 ```
 {
   "dict_cyanobacteria_20151120_with_cyanobase": {
@@ -104,14 +110,13 @@ lrwxrwxrwx 1 togoannotator togoannotator      77  8月 17  2017 dict_uniprot_dic
 ```
 
 ### インデックス名 ###
-| name | indices | path |
+| name | indices | path (niteAll) |
 |---------------|-------------------------------------|-------|
-| bacteria | tm_68c008bfb37f663c81d581287b267a20 | data/ |
-| ecoli | tm_f0a37107d9735025c81673c0ad3f1109 | data/ |
-| lab | tm_e854a94641613372a4170daba28407ae | data/ |
-| cyanobacteria | tm_53a186f8c95c329d6bddd8bc3d3b4189 | data/ |
-| ddbj | tm_744d16bcaaa1e30e2a3985e10265eff5 | data/ |
-
+| bacteria | tm_68c008bfb37f663c81d581287b267a20 | data/UniProtLeeCurated.txt.gz |
+| ecoli | tm_f0a37107d9735025c81673c0ad3f1109 | data/dict_dfast_eco.txt.gz |
+| lab | tm_e854a94641613372a4170daba28407ae | data/dict_dfast_lab.txt.gz |
+| cyanobacteria | tm_53a186f8c95c329d6bddd8bc3d3b4189 | data/dict_cyanobacteria_20151120_with_cyanobase.txt.gz |
+| ddbj | tm_744d16bcaaa1e30e2a3985e10265eff5 | data/Dummy.txt.gz |
 
 ### データロード ###
 python実装のデータロードスクリプトを実行する
