@@ -4,7 +4,13 @@
 
 
 ## 環境構築 ##
-### 1. Elasitcsearchインストール ###
+### 1. レポジトリをダウンロード ###
+
+```
+git clone git@github.com:togoannotator/ta.git
+```
+
+### 2. Elasitcsearchインストール ###
 elasticsearch公式dockerコンテナをdocker-composeで起動する。
 
 ```
@@ -14,6 +20,7 @@ cd app
 mkdir esdata
 chmod g+rwx esdata
 sudo chgrp 0 esdata
+
 # コンテナ起動
 docker-compose up -d
 ```
