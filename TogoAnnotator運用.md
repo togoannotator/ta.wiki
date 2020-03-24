@@ -27,9 +27,23 @@ docker-compose up -d
 ```
 
 ### 3. TogoAnnotator辞書のデータロード ###
+
+### インデックス名 ###
+| name | indices | path |
+|---------------|-------------------------------------|-------|
+| bacteria | tm_68c008bfb37f663c81d581287b267a20 | data/ |
+| ecoli | tm_f0a37107d9735025c81673c0ad3f1109 | data/ |
+| lab | tm_e854a94641613372a4170daba28407ae | data/ |
+| cyanobacteria | tm_53a186f8c95c329d6bddd8bc3d3b4189 | data/ |
+| ddbj | tm_744d16bcaaa1e30e2a3985e10265eff5 | data/ |
+
+
+### データロード ###
 python実装のデータロードスクリプトを実行する
 
 ```
+# python36 /opt/togo_index/load_dict4es.py --file /opt/services2/togoannot/togoannotator/data/ConvTable_20190821.txt --index tm_744d16bcaaa1e30e2a3985e10265eff5
+
 TODO：動作確認後に記載する
 ```
 ### 4. アプリケーションサーバ起動＆停止 ###
