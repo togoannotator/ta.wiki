@@ -90,7 +90,12 @@ curl -XGET localhost:19200/_template/tm_dict > es/share/template_tm_dict.json
   "acknowledged": true
 }
 ```
+#### pipelineのロード ####
+以下のpipeline定義をPUT Pipeline APIを利用してロードする
+https://github.com/togoannotator/ta/tree/elasticsearch/app/es/share/pipeline
+（参考）https://www.elastic.co/guide/en/elasticsearch/reference/current/put-pipeline-api.html#put-pipeline-api
 
+**TODO：curlでロードする**
 
 #### データロード #####
 python実装のデータロードスクリプトを実行する
