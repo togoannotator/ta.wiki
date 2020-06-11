@@ -129,6 +129,8 @@ python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/dict_df
 
 # bacteria
 python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/UniProtLeeCurated.txt --index tm_68c008bfb37f663c81d581287b267a20
+
+python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/Dummy.txt --index tm_744d16bcaaa1e30e2a3985e10265eff5
 ```
 **TODO：全インデックスのロードを検証後に記載する**
 
