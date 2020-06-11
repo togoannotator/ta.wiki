@@ -95,7 +95,13 @@ curl -XGET localhost:19200/_template/tm_dict > es/share/template_tm_dict.json
 https://github.com/togoannotator/ta/tree/elasticsearch/app/es/share/pipeline
 （参考）https://www.elastic.co/guide/en/elasticsearch/reference/current/put-pipeline-api.html#put-pipeline-api
 
-**TODO：curlでロードする**
+*実行コマンド
+
+```
+[tf@vs40 app]$ curl -s -H "Content-Type: application/json" -XPUT http://localhost:9200/_ingest/pipeline/judge-guideline-compliance -d @es/share/curl_pipeline/judge-guideline-compliance.json
+
+[tf@vs40 app]$ for i in es/share/curl_pipeline/judge-guideline-compliance-PN0*.json; do echo $i; curl -s -H "Content-Type: application/json" -XPUT http://localhost:9200/_ingest/pipeline/`basename ${i%.*}` -d @$i|jq ;done
+```
 
 #### データロード #####
 python実装のデータロードスクリプトを実行する
@@ -112,24 +118,18 @@ python3.6 pipeline_available_load_dict4es.py --file <TSVファイル名> --index
 
 * 実行コマンド
 ```
-# cyanobacteria
-[tf@vs40 app]$ python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/dict_cyanobacteria_20151120_with_cyanobase.txt --index tm_53a186f8c95c329d6bddd8bc3d3b4189 
-```
-**TODO：ロードの失敗を解消する**
-ELASTICSEARCHのログ
-```
-ta_elasticsearch | [2020-03-24T18:41:21,028][DEBUG][o.e.a.b.T.BulkRequestModifier] [8c02e1bbab89] failed to execute pipeline [_none] for document [tm_53a186f8c95c329d6bddd8bc3d3b4189/_doc/0414e909e418e19e683b511dc0d4f411term_after]
-ta_elasticsearch | java.lang.IllegalArgumentException: pipeline with id [judge-guideline-compliance] does not exist
-ta_elasticsearch | 	at org.elasticsearch.ingest.IngestService.executePipelines(IngestService.java:407) [elasticsearch-7.6.0.jar:7.6.0]
-ta_elasticsearch | 	at org.elasticsearch.ingest.IngestService.access$000(IngestService.java:75) [elasticsearch-7.6.0.jar:7.6.0]
-ta_elasticsearch | 	at org.elasticsearch.ingest.IngestService$3.doRun(IngestService.java:384) [elasticsearch-7.6.0.jar:7.6.0]
-ta_elasticsearch | 	at org.elasticsearch.common.util.concurrent.ThreadContext$ContextPreservingAbstractRunnable.doRun(ThreadContext.java:692) [elasticsearch-7.6.0.jar:7.6.0]
-ta_elasticsearch | 	at org.elasticsearch.common.util.concurrent.AbstractRunnable.run(AbstractRunnable.java:37) [elasticsearch-7.6.0.jar:7.6.0]
-ta_elasticsearch | 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128) [?:?]
-ta_elasticsearch | 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628) [?:?]
-ta_elasticsearch | 	at java.lang.Thread.run(Thread.java:830) [?:?]
-```
+# cyanobacteria 
+python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/dict_cyanobacteria_20151120_with_cyanobase.txt --index tm_53a186f8c95c329d6bddd8bc3d3b4189
 
+# ecoli
+python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/dict_dfast_eco.txt --index tm_f0a37107d9735025c81673c0ad3f1109
+
+# lab
+python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/dict_dfast_lab.txt --index tm_e854a94641613372a4170daba28407ae
+
+# bacteria
+python3  bin/pipeline_available_load_dict4es.py --file ../opt/togo_index/UniProtLeeCurated.txt --index tm_68c008bfb37f663c81d581287b267a20
+```
 **TODO：全インデックスのロードを検証後に記載する**
 
 ### 4. アプリケーションサーバ起動＆停止 ###
